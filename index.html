@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ashraf is a t-Rex</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+  background-color: #f2f2f2;
+  font-family: Arial, sans-serif;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  height: 100vh;
+  margin: 0;
+}
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 350px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  text-align: center;
+  margin-top: 80px;
+}
+    h1 {
+      color: #333;
+    }
+    img {
+      width: 150px;
+      border-radius: 50%;
+      margin: 20px 0;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+    }
+    input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 5px;
+  border: 1px solid #f2f2f2;
+  font-size: 14px;
+}
+
+form button {
+  width: 100%;
+  margin-top: 10px;
+}
+h1 {
+  font-size: 24px;
+}
+
+p {
+  font-size: 14px;
+}
+@media (min-width: 600px) {
+  h1 {
+    font-size: 28px;
+  }
+
+  p {
+    font-size: 16px;
+  }
+
+  .card {
+    max-width: 450px;
+  }
+}
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #007bff;
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+  font-size: 14px;
+}
+
+.logo {
+  font-weight: bold;
+}
+body.dark {
+  background-color: #121212;
+}
+
+body.dark .card {
+  background: #1e1e1e;
+  color: white;
+}
+
+body.dark .navbar {
+  background: #222;
+}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+  <span class="logo">Caspain</span>
+  <div class="menu">
+    <a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+  <div class="card">
+    <h1>this is an a test website </h1>
+    <img src="https://via.placeholder.com/150" alt="My Photo">
+    <p>powerd by I4M.F0X made by effort</p>
+
+    <button onclick="sayHello()">Click Me</button>
+    <p id="message"></p>
+    <form onsubmit="sendMessage(event)">
+  <input type="text" id="name" placeholder="Your name" required>
+  <input type="email" id="email" placeholder="Your email" required>
+  <button type="submit">Send</button>
+</form>
+
+<p id="formMessage"></p>
+  </div>
+  <nav class="navbar">
+  <span class="logo">MySite</span>
+  <div class="menu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+  
+</nav>
+
+</body>
+
+<script>
+  function sayHello() {
+    document.getElementById("message").innerText =
+      "the script is working ";
+      document.querySelector("button").style.backgroundColor = "green";
+  }
+
+  function sendMessage(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+
+    document.getElementById("formMessage").innerText =
+      "Thanks, " + name + "! Message sent ✅";
+
+  document.querySelector("button").style.backgroundColor = "red";
+  
+    document.querySelector("button").innerText = "Clicked!";
+  }
+  
+  
+  function toggleTheme() {
+    const body = document.body;
+    const btn = document.querySelector(".theme-btn");
+
+    body.classList.toggle("dark");
+
+    if (body.classList.contains("dark")) {
+      btn.innerText = "☀️";
+    } else {
+      btn.innerText = "🌙";
+    }
+  }
+
+
+</script>
+
+</body>
+</html>
